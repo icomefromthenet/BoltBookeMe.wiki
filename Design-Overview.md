@@ -44,7 +44,15 @@ Reversals done from payment providers will be the responsibility of the bolt use
 Costings of an appointment are defined through a 'package', representing a set of services provided during an appointment and during the initial booking one or more packages are assigned with later additions and subtractions supported.  
  
 
+Email is the primary communication with BookMe providing the following email points.
 
+1. Confirmation of Booking Received 
+2. Confirmation of booking confirmed by bolt user.
+3. Cancellation Booking.
+4. Rescheduling Confirmation. 
+5. Post Completion thank you. 
+
+We expect notification of payments to be sent by the providers and invoices managed by third party tools. 
 
 
 
