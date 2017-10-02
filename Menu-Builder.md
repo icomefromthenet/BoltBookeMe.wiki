@@ -12,5 +12,47 @@ This represent a link on the menu to a url and accepts the following constructor
 2. Sub Text - A short description that can be used in help popup. 
 3. Route Name - A name bound to the router that is converted into a url. 
 4. Icon Name - A name that used to identify an incon. 
-5. Order - An integer   
+5. Order - An integer to control where this item is displayed in group, lower give value top of the group.   
+6. Query String Parameters - An array of parameters to use when building a url.
+
+There is a limit of 50 characters for Menu Name and 150 characters for the Sub-text while the Order has minimum value of 1 and the Menu Name, Icon and Route are required fields.
+
+###Menu Group.
+A group is a collection of items, the class accepts the following constructor arguments.
+1. Group Name - This is display name for this group.
+2. Order - integer used to control where this group is displayed in menu, lower means closer to the top left.
+3. Style Classes - CSS class names to customise the look of the menu item.
+
+The Name, order are require fields with group name having a max of 100 characters.
+
+### Menu Builder.
+This is a container for Menu Groups provides an interface to run validation visitor and iterator to return items for display. 
+
+## Example Usage. 
+
+```php
+use Bolt\Extension\IComeFromTheNet\BookMe\Menu\MenuItem;
+use Bolt\Extension\IComeFromTheNet\BookMe\Menu\MenuGroup;
+use Bolt\Extension\IComeFromTheNet\BookMe\Menu\MenuException;
+use Bolt\Extension\IComeFromTheNet\BookMe\Menu\MenuBuilder;
+use Bolt\Extension\IComeFromTheNet\BookMe\Menu\Custom\MemberActionMenu;
+
+$oMenuBuilder = new MenuBuilder();
+            
+$oMenuSetupGroup  = new MenuGroup('Setup Book Me', 100, 'bm-menu_linklistheading-setup');
+$oSetupGroupItemA = new MenuItem('Calendar Setup','Create new Calendar Years', 'bookme-setup-calendar', 'bla.png', 10, []);
+$oSetupGroupItemB = new MenuItem('Timeslot Setup','Manage Timeslots used in schedules', 'bookme-setup-timeslot', 'bla.png', 20, []);
+
+$oMenuSetupGroup->addMenuItem($oSetupGroupItemA);
+$oMenuSetupGroup->addMenuItem($oSetupGroupItemB);
+
+  
+$oMenuBuilder->validate();
+
+return $oMenuBuilder;
+
+```
+
+
+
 
