@@ -5,8 +5,8 @@ This uses a composite pattern to model a tree structure and also implements a va
 
 A twig template is used to control how this composite is displayed. 
 
-##Class Overview
-###Menu Item
+## Class Overview
+### Menu Item
 This represent a link on the menu to a url and accepts the following constructor arguments.
 1. Menu Name - This expected to be the text displayed to the operator.
 2. Sub Text - A short description that can be used in help popup. 
@@ -17,7 +17,7 @@ This represent a link on the menu to a url and accepts the following constructor
 
 There is a limit of 50 characters for Menu Name and 150 characters for the Sub-text while the Order has minimum value of 1 and the Menu Name, Icon and Route are required fields.
 
-###Menu Group.
+### Menu Group.
 A group is a collection of items, the class accepts the following constructor arguments.
 1. Group Name - This is display name for this group.
 2. Order - integer used to control where this group is displayed in menu, lower means closer to the top left.
@@ -35,7 +35,7 @@ use Bolt\Extension\IComeFromTheNet\BookMe\Menu\MenuItem;
 use Bolt\Extension\IComeFromTheNet\BookMe\Menu\MenuGroup;
 use Bolt\Extension\IComeFromTheNet\BookMe\Menu\MenuException;
 use Bolt\Extension\IComeFromTheNet\BookMe\Menu\MenuBuilder;
-use Bolt\Extension\IComeFromTheNet\BookMe\Menu\Custom\MemberActionMenu;
+
 
 $oMenuBuilder = new MenuBuilder();
             
