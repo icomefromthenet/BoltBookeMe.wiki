@@ -28,7 +28,7 @@ The Name, order are require fields with group name having a max of 100 character
 ### Menu Builder.
 This is a container for Menu Groups provides an interface to run validation visitor and iterator to return items for display. 
 
-## Example Usage. 
+## Example Define Menu. 
 
 ```php
 use Bolt\Extension\IComeFromTheNet\BookMe\Menu\MenuItem;
@@ -50,6 +50,59 @@ $oMenuSetupGroup->addMenuItem($oSetupGroupItemB);
 $oMenuBuilder->validate();
 
 return $oMenuBuilder;
+
+```
+
+## Using A Menu
+
+Before a menu can be rendered must use the url visitor to convert the route names into urls, also a good time to pass any extra query parameters.
+
+```php
+
+class ExampleController
+  
+   public function onHomeAction()
+   {
+      $oMenuBuilder = $this->getMenu('home');
+
+      $this->bindMenuParameters($oMenuBuilder,['option1' => 'value1']);
+  
+      // Render template passing builder
+      return $app['twig']->render('@BookMe/home.twig', ['title' => 'BookMe Home','menubuilder'=> $oMenuBuilder], []);
+   }
+
+    /**
+     * Load a menu builder from DI container 
+     *  
+     *  Must be defined under the namespace bm.menu
+     * 
+     * @return Bolt\Extension\IComeFromTheNet\BookMe\Menu\MenuBuilder
+     * @param string    $sMenuKey   The di name
+     */
+    protected function getMenu($sMenuKey)
+    {
+        return $this->oContainer->offsetGet('bm.menu.'.$sMenuKey);
+    }
+
+   /**
+     * Bind menu params to a given MenuBuilder.
+     * 
+     * @return void
+     * @param   Bolt\Extension\IComeFromTheNet\BookMe\Menu\MenuBuilder $oMenuBuilder
+     * @param   array                                                  $aParams   
+     * 
+     */ 
+    protected function bindMenuParameters(MenuBuilder $oMenuBuilder, array $aParams)
+    {
+        $oGenerator = $this->oContainer->offsetGet('url_generator');
+        
+        
+        $oVisitor = new \Bolt\Extension\IComeFromTheNet\BookMe\Menu\UrlVisitor($oGenerator, $aParams);
+        
+        
+        $oMenuBuilder->visit($oVisitor);
+        
+    }
 
 ```
 
