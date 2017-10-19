@@ -4,10 +4,15 @@ I wanted to learn the configuration options (where are numerous) and to use feat
 
 To create a new datatable: 
 1. Create a query classes that render a result set needs to extend ```SelectQuery``` and implement ```QueryInterface```.
-2. Define a configuration class that extends from ```AbstractDataTableManager````.
+2. Define a configuration class that extends from ```AbstractDataTableManager```.
 3. Create a twig template that render the table.
 
-Example Configuration which built to power a list of schedule rules
+## Step 1. Define the Query.
+This configuration  is used to list of schedule rules
+
+## Step 2. Define the Datatable Configuration.
+
+
 
 ```php
 <?php
