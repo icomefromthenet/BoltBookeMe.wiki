@@ -5,6 +5,9 @@ I wanted to learn the configuration options (where are numerous) and to use feat
 Example Configuration which built to power a list of schedule rules
 
 ```php
+<?php
+namespace  Bolt\Extension\IComeFromTheNet\BookMe\Model\Rule\DataTable;
+
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Bolt\Extension\IComeFromTheNet\BookMe\DataTable\AbstractDataTableManager;
 use Bolt\Extension\IComeFromTheNet\BookMe\DataTable\General;
@@ -14,7 +17,29 @@ use Bolt\Extension\IComeFromTheNet\BookMe\DataTable\DataTableEventRegistry;
 use Bolt\Extension\IComeFromTheNet\BookMe\DataTable\Output\Output;
 use Bolt\Extension\IComeFromTheNet\BookMe\Model\Member\ActionRoute;
 
-# Set Default Options
+/**
+ * DataTable for the Schedule Rules
+ * 
+ * @author Lewis Dyer <getintouch@icomefromthenet.com>
+ * @since 1.0
+ */
+class RuleDataTable extends AbstractDataTableManager
+{
+    
+    protected $sDataUrl;
+    
+    
+    public function __construct(Output $oOutput, UrlGeneratorInterface $oUrl, $sDataUrl )
+    {
+        $this->sDataUrl = $sDataUrl;
+    
+        parent::__construct($oOutput,$oUrl);
+    }
+    
+    
+    public function setDefaults()
+    {
+        # Set Default Options
         $oDefaultOptions = new General\DefaultOptions();
         //$oDefaultOptions->overrideDefault('scrollY','40vh');
         $this->addOptionSet($oDefaultOptions);
@@ -195,6 +220,16 @@ use Bolt\Extension\IComeFromTheNet\BookMe\Model\Member\ActionRoute;
         
         $this->getEventRegistry()->addEvent(DataTableEventRegistry::CORE_INIT, 'window.func',null);
         
+      
+        
+    }
+
+    
+    
+    
+}
+/* End of class */
+
 
 
 ``` 
