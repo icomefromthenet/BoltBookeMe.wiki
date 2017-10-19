@@ -3,8 +3,8 @@ I wanted to use an ajax based datatable and decided on [jQuery DataTables](https
 I wanted to learn the configuration options (where are numerous) and to use feature flags to configure the datatable display to support these requirements I created PHP Bindings that generate the necessary configuration. 
 
 To create a new datatable: 
-1. Create a query classes that render a result set needs to extend ```php SelectQuery``` and implement ```php QueryInterface```.
-2. Define a configuration class that extends from ```php AbstractDataTableManager ````.
+1. Create a query classes that render a result set needs to extend ```SelectQuery``` and implement ```QueryInterface```.
+2. Define a configuration class that extends from ```AbstractDataTableManager````.
 3. Create a twig template that render the table.
 
 Example Configuration which built to power a list of schedule rules
